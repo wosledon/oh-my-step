@@ -105,6 +105,19 @@ ACP 官方提供 Rust SDK `agent-client-protocol`，当前评估版本为 5.6.1�
 
 验证结果：`cargo fmt --check`、`cargo test --workspace`（3 个测试）和 `cargo build --workspace` 均通过；真实 `step 1.0.2` 的 ACP `initialize`、`session/new`、`session/close` 冒烟成功。
 
+### 2.5 GPUI 桌面端已落地
+
+本仓库已新增 `crates/step-desktop`：
+
+- 使用 `gpui-kit 0.12` 构建 GPUI 窗口和组件。
+- 通过官方 ACP Rust SDK 连接 `step-acp-bridge`。
+- 支持工作区输入、新建会话和按会话 ID 恢复。
+- 支持流式文本、推理、工具调用卡片和权限审批。
+- 支持停止生成、关闭会话和重新创建会话。
+- 桌面端与 ACP 服务通过命令/事件 channel 解耦。
+
+验证结果：`cargo check`、`cargo build`、`cargo test`、`cargo clippy -- -D warnings` 均通过；真实 ACP 会话冒烟通过；Windows 窗口已启动并完成截图检查。
+
 ## 3. 目标与非目标
 
 ### 3.1 MVP 目标
@@ -257,6 +270,7 @@ Step RPC event
 Cargo.toml
 Cargo.lock
 crates/
+  step-desktop/        # GPUI 桌面端、ACP 客户端服务、会话与消息 UI
   app/                 # 启动、窗口、菜单、托盘、升级、生命周期
   domain/              # Session、Message、ToolCall、Permission 等领域模型
   step-acp-bridge/     # ACP v1 Agent、Step RPC 子进程、事件与权限映射

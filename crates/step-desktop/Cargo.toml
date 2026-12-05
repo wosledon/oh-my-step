@@ -1,0 +1,16 @@
+[package]
+name = "step-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "GPUI desktop client for Step Code via ACP"
+
+[dependencies]
+agent-client-protocol = { version = "=5.6.1", features = ["process"] }
+anyhow = "1"
+gpui-kit = "0.12"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
